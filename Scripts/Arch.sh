@@ -625,6 +625,23 @@ do
     done
 
 
+PS3="Would you like to install some fonts?\n"
+options=("Yes", "No")
+select opt in "${options[@]}"
+do
+    case $opt in
+        "Yes")
+            paru -S ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji --noconfirm
+            fc-cache -fv
+            ;;
+        "No")
+            break
+            ;;
+        *)
+            echo "Invalid Option: $REPLY"
+            ;;
+        esac
+    done
 echo
 echo "========================================"
 echo " Arch installation configuration done!"
