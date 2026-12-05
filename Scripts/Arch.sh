@@ -631,6 +631,15 @@ select opt in "${options[@]}"
 do
     case $opt in
         "Yes")
+            printf "Installing Paru so that fonts can be installed\!\n"
+            sleep 1
+            git clone https://aur.archlinux.org/paru.git
+            cd paru
+            makepkg -si --noconfirm
+            cd ..
+            rm -rf ./paru
+            rm -rf .cache/paru
+            
             paru -S ttf-jetbrains-mono-nerd noto-fonts noto-fonts-cjk noto-fonts-emoji --noconfirm
             fc-cache -fv
             ;;
